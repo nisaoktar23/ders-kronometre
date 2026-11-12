@@ -4,7 +4,17 @@ import { Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type ThemedTextProps = TextProps & {
-  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
+  type?:
+    | 'default'
+    | 'title'
+    | 'small'
+    | 'smallBold'
+    | 'subtitle'
+    | 'link'
+    | 'linkPrimary'
+    | 'code'
+    | 'headline'
+    | 'eyebrow';
   themeColor?: ThemeColor;
 };
 
@@ -23,6 +33,8 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
         type === 'link' && styles.link,
         type === 'linkPrimary' && styles.linkPrimary,
         type === 'code' && styles.code,
+        type === 'headline' && styles.headline,
+        type === 'eyebrow' && styles.eyebrow,
         style,
       ]}
       {...rest}
@@ -35,6 +47,19 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     fontWeight: 500,
+  },
+  headline: {
+    fontSize: 20,
+    lineHeight: 26,
+    fontWeight: 800,
+    letterSpacing: -0.2,
+  },
+  eyebrow: {
+    fontSize: 11,
+    lineHeight: 14,
+    fontWeight: 800,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
   },
   smallBold: {
     fontSize: 14,

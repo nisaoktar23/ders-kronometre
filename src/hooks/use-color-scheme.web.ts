@@ -1,21 +1,24 @@
-import { useEffect, useState } from 'react';
-import { useColorScheme as useRNColorScheme } from 'react-native';
+import { useSyncExternalStore } from 'react';
+import { useColorScheme as useSystemColorScheme } from 'react-native';
+
+import { useColorSchemePreference } from '@/store/settings-store';
+
+const noopSubscribe = () => () => {};
 
 /**
- * To support static rendering, this value needs to be re-calculated on the client side for web
+ * Statik render (SSR) sırasında her zaman 'light' döner; istemcide hidrasyondan sonra
+ * gerçek sistem teması ve kullanıcı tercihi uygulanır.
  */
-export function useColorScheme() {
-  const [hasHydrated, setHasHydrated] = useState(false);
+export function useColorScheme(): 'light' | 'dark' {
+  const isClient = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  const system = useSystemColorScheme();
+  const preference = useColorSchemePreference();
 
-  useEffect(() => {
-    setHasHydrated(true);
-  }, []);
-
-  const colorScheme = useRNColorScheme();
-
-  if (hasHydrated) {
-    return colorScheme;
-  }
-
-  return 'light';
+  if (!isClient) return 'light';
+  if (preference !== 'system') return preference;
+  return system === 'dark' ? 'dark' : 'light';
 }

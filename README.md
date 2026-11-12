@@ -1,56 +1,46 @@
-# Welcome to your Expo app 👋
+# Ders Planlayıcı & Pomodoro Sayaç
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ders çalışmayı takip etmek için kronometre, Pomodoro ve günlük planlayıcı içeren bir mobil uygulama.
+Expo (SDK 58) ve React Native ile iOS, Android ve web için geliştirildi. Tüm veriler cihazda saklanır.
 
-## Get started
+## Özellikler
 
-1. Install dependencies
+- **Sayaç:** Kronometre ve Pomodoro modları. Pomodoro'da odak, mola ve her 4 seansta bir uzun mola var.
+  Süreler ayarlanabilir; faz bitince uygulama kapalı olsa da bildirim gelir.
+- **Günlük hedef:** Bugünkü odak süresi hedefe göre canlı ilerler; geçmiş günler kendi hedefiyle değerlendirilir.
+- **Plan:** Günün ders/konu listesi. Bitmeyen görevler ertesi güne taşınır, basılı tutarak düzenlenir.
+- **Geçmiş:** Seanslar gün gün listelenir, istenen seans silinebilir.
+- **İstatistik:** 7/30 günlük grafik, ortalama, en iyi gün, hedef tutturma, gün içi dağılım, seriler.
+- **Bildirimler:** Her gün seçilen saatte farklı bir motive edici cümle.
+- **Ayarlar:** Tema (sistem/açık/koyu), titreşim, ekranı açık tutma, veri sıfırlama.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Geliştirme
 
 ```bash
-npm run reset-project
+npm install
+npx expo start          # Metro'yu başlatır
+npx expo start -c       # Önbelleği temizleyerek başlatır (paket ekledikten sonra)
+npm run lint
+npx tsc --noEmit
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Native paketler (bildirim, titreşim, SVG vb.) eklendiğinde yeni bir development build gerekir:
 
-### Other setup steps
+```bash
+eas build --profile development --platform android
+eas build --profile development --platform ios
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Proje yapısı
 
-## Learn more
+```
+src/
+  app/            Ekranlar (expo-router): index, plan, history, stats, settings
+  components/     Arayüz bileşenleri (timer/, plan/, stats/, ui/)
+  store/          Durum yönetimi: timer-store, tasks-store, settings-store
+  lib/            Yardımcılar: zaman, istatistik, bildirim, depolama, haptik
+  constants/      Tema renkleri, boşluklar, gölgeler
+```
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Zamanlayıcı, süreyi `Date.now()` farkıyla hesaplar; bu sayede uygulama arka plana alınsa
+veya kapatılsa da süre kaymaz. Veriler AsyncStorage'da `odak:*` anahtarlarıyla tutulur.
