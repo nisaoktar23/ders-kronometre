@@ -1,4 +1,4 @@
-# Odaklan & Planla
+# Odaklanma Zamanı
 
 Ders çalışmayı takip etmek için kronometre, Pomodoro ve günlük planlayıcı içeren bir mobil uygulama.
 Expo (SDK 58) ve React Native ile iOS, Android ve web için geliştirildi. Tüm veriler cihazda saklanır.

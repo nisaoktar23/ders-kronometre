@@ -42,7 +42,7 @@ export default function TimerScreen() {
               {greeting(new Date().getHours())}
             </ThemedText>
             <ThemedText type="headline" accessibilityRole="header" numberOfLines={1}>
-              Odak Zamanı
+              Odaklanma Zamanı
             </ThemedText>
           </View>
         </View>

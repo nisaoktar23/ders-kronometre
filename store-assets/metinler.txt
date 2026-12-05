@@ -1,0 +1,49 @@
+UYGULAMA ADI (en fazla 30 karakter)
+----------------------------------
+Odaklanma Zamanı
+
+
+KISA AÇIKLAMA (en fazla 80 karakter)
+-----------------------------------
+Pomodoro sayacı, ders planlayıcı ve istatistiklerle odaklan, hedefine ulaş.
+
+
+TAM AÇIKLAMA (en fazla 4000 karakter)
+------------------------------------
+Odaklanma Zamanı, ders çalışırken odağını korumanı ve ilerlemeni görmeni sağlayan sade bir çalışma arkadaşı. Sayaç, Pomodoro ve günlük plan tek bir uygulamada.
+
+⏱ KRONOMETRE VE POMODORO
+• İster serbest kronometreyle çalış, ister Pomodoro tekniğini kullan.
+• Pomodoro'da odak, kısa mola ve her 4 seansta bir uzun mola otomatik ilerler.
+• Odak ve mola süreleri tamamen ayarlanabilir.
+• Faz bittiğinde uygulama kapalı olsa bile bildirim gelir.
+• Uygulamayı arka plana alsan da süre kaymaz.
+
+🎯 GÜNLÜK HEDEF
+• Günlük çalışma hedefini dakika veya saat olarak belirle.
+• Bugün ne kadar çalıştığını ve hedefe ne kadar kaldığını canlı olarak gör.
+
+📝 GÜNLÜK PLAN
+• Günün derslerini ve konularını listele, bitirdikçe işaretle.
+• Bitmeyen görevler ertesi güne otomatik taşınır.
+• Sıradaki görevin sayaç ekranında seni bekler.
+
+📊 İSTATİSTİK VE GEÇMİŞ
+• Son 7 ve 30 günün grafiği, günlük ortalama ve en iyi gün.
+• Hedefi kaç gün tutturduğun, en uzun serin ve günün hangi saatlerinde daha verimli olduğun.
+• Tüm çalışma seansların gün gün listelenir.
+
+🔥 SERİ VE MOTİVASYON
+• Her gün çalışarak serini büyüt.
+• İstersen her gün seçtiğin saatte farklı bir motive edici cümleyle hatırlatma al.
+
+⚙️ SANA GÖRE
+• Açık, koyu veya sistem teması.
+• Titreşim ve ekranı açık tutma seçenekleri.
+
+🔒 GİZLİLİK
+Hesap açman gerekmez. Çalışma verilerin yalnızca telefonunda saklanır.
+
+YKS, LGS, KPSS, ALES, DGS ve üniversite sınavlarına hazırlanan, ödevlerini planlamak isteyen ya da sadece daha verimli çalışmak isteyen herkes için.
+
+Odaklan, planla, başar!
