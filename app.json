@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Ders Planlayıcı & Pomodoro Sayaç",
+    "name": "Odaklan & Planla",
     "slug": "ders-kronometre",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -51,6 +51,14 @@
           "iosAppId": "ca-app-pub-3940256099942544~1458002511",
           "delayAppMeasurementInit": true,
           "userTrackingUsageDescription": "Bu izin, sana daha ilgili reklamlar gösterilmesi için kullanılır. Reklamlar uygulamanın ücretsiz kalmasını sağlar."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "-keep class androidx.work.impl.WorkDatabase_Impl { *; }\n-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class androidx.work.** { *; }\n-dontwarn androidx.work.**"
+          }
         }
       ]
     ],

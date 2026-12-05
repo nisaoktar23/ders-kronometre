@@ -233,7 +233,7 @@ export default function SettingsScreen() {
         <LinearGradient colors={AccentGradient} style={styles.aboutMark}>
           <Icon ios="bolt.fill" android="bolt" size={16} color={theme.onAccent} />
         </LinearGradient>
-        <ThemedText type="smallBold">Ders Planlayıcı & Pomodoro Sayaç</ThemedText>
+        <ThemedText type="smallBold">Odaklan & Planla</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
           Sürüm {Constants.expoConfig?.version ?? '1.0.0'}
         </ThemedText>
